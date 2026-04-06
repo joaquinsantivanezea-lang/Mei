@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mensaje 💖</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    #texto {
+      font-size: 18px;
+      white-space: pre-line;
+    }
+
+    .corazon {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: subir 5s linear infinite;
+    }
+
+    @keyframes subir {
+      0% { transform: translateY(0); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo -->
+  <div class="fondo fondo2"></div>
+  <div class="blur"></div>
+
+  <!-- Carta -->
+  <div class="carta">
+    <h1>Para ti mi Cielo 💖</h1>
+    <p id="texto"></p>
+  </div>
+
+  <!-- 🎵 Música -->
+  <audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const audio = document.getElementById("musica");
+
+    // 🎵 FADE IN (NO TOCADO)
+    function iniciarMusica() {
+      audio.volume = 0;
+      audio.play();
+
+      let vol = 0;
+      const fade = setInterval(() => {
+        if (vol < 0.5) {
+          vol += 0.02;
+          audio.volume = vol;
+        } else {
+          clearInterval(fade);
+        }
+      }, 200);
+    }
+
+    // ✍️ TEXTO (CON PAUSAS MÁS DRAMÁTICAS)
+    const mensaje = [
+`Mei amor, sé que esta semana fue difícil, que hubo poca comunicación y momentos raros... pero aun así quiero que sepas algo muy importante:`,
+
+`Tú siempre estás presente en mí... incluso cuando no hablamos o estamos un poco distantes... nunca dejo de pensarte ni de sentirte cerca.`,
+
+`Hay una frase que siempre me viene a la mente...`,
+
+`"Que la distancia no te haga olvidar que te quiero... y que mi silencio no te haga pensar que me olvidé de ti"`,
+
+`y es exactamente lo que siento contigo.`,
+
+`A veces me pongo triste... o me frustro conmigo mismo por no poder estar a tu lado... abrazarte, besarte y acompañarte como quisiera...`,
+
+`porque no es fácil para mí esa distancia, y como dije antes..estoy dspuesto a dar lo que sea para que lo nuestro sea posible y quiero que sea asi...`,
+
+`y nada cambiara lo que siento por ti.`,
+
+`Sé que semanas como esta pueden repetirse... que a veces las circunstancias no ayudan...`,
+
+`pero hay algo que tengo claro:`,
+
+`estamos los dos...`,
+
+`y mientras estemos los dos... siempre habrá una forma de seguir adelante.`,
+
+`Nuestra comunicación... nuestra confianza... y lo que sentimos...`,
+
+`son ese puente que nos mantiene unidos... incluso en los momentos difíciles.`,
+
+`Te amo, Mei... más de lo que te imaginas. Con muchoooo amorrrrrr, Alim 💖`
+    ];
+
+    let p = 0;
+    let i = 0;
+
+    function escribir() {
+      const texto = document.getElementById("texto");
+
+      if (p < mensaje.length) {
+        if (i < mensaje[p].length) {
+          texto.innerHTML += mensaje[p][i];
+          i++;
+          setTimeout(escribir, 30);
+        } else {
+          texto.innerHTML += "<br><br>";
+          p++;
+          i = 0;
+
+          // 💔 PAUSAS MÁS DRAMÁTICAS (CLAVE)
+          let pausa = 1800;
+
+          // pausas MÁS intensas en frases clave
+          if (
+            mensaje[p-1].includes("muy importante") ||
+            mensaje[p-1].includes("lo que siento") ||
+            mensaje[p-1].includes("estamos los dos") ||
+            mensaje[p-1].includes("Te amo")
+          ) {
+            pausa = 3000;
+          }
+
+          setTimeout(escribir, pausa);
+        }
+      }
+    }
+
+    // 💕 CORAZONES (NO TOCADO)
+    function crearCorazon() {
+      const c = document.createElement("div");
+      c.className = "corazon";
+      c.innerHTML = "💖";
+
+      c.style.left = Math.random() * 100 + "vw";
+
+      document.body.appendChild(c);
+
+      setTimeout(() => c.remove(), 5000);
+    }
+
+    // 🚀 TODO SE ACTIVA CON UN SOLO CLICK (NO TOCADO)
+    function iniciarTodo() {
+      iniciarMusica();
+      escribir();
+      setInterval(crearCorazon, 400);
+
+      document.removeEventListener("click", iniciarTodo);
+    }
+
+    document.addEventListener("click", iniciarTodo);
+  </script>
+
+</body>
+</html>

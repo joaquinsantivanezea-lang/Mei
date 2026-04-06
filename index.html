@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Mei 💭</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fondo -->
+  <div class="fondo fondo1"></div>
+  <div class="blur"></div>
+
+  <!-- Carta -->
+  <div class="carta">
+    <h1>Mei, ¿fue una semana difícil verdad? 💭</h1>
+
+    <button class="si" onclick="ir('pagina1.html')">Sí</button>
+    <button class="no" onclick="mensajeNo()">No</button>
+
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    function ir(pagina) {
+      window.location.href = pagina;
+    }
+
+    function mensajeNo() {
+      document.getElementById("msg").innerHTML =
+        "¿Por qué mientesssss 🤨? Marca que sí rapiditooo 😤";
+    }
+  </script>
+
+</body>
+</html>

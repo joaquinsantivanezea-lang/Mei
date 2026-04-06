@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Te entiendo 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fondo -->
+  <div class="fondo fondo1"></div>
+  <div class="blur"></div>
+
+  <!-- Carta -->
+  <div class="carta">
+    <h1>Lo sabía... 💔</h1>
+    <p>Pero estoy aquí para ti 💕</p>
+
+    <h2>¿Quieres que te cuente algo bonito? 🌷</h2>
+
+    <button class="si" onclick="ir('final.html')">Sí 🥺</button>
+    <button class="no" onclick="mensajeNo()">No 😤</button>
+
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    function ir(pagina) {
+      window.location.href = pagina;
+    }
+
+    function mensajeNo() {
+      document.getElementById("msg").innerHTML =
+        "No puedes decir que no 😠 inténtalo otra vez 💕";
+    }
+  </script>
+
+</body>
+</html>
